@@ -86,7 +86,7 @@ function render() {
 
 function drawHover() {
   const s = settings.cellSize;
-  ctx.strokeStyle = 'rgba(63, 185, 80, 0.9)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
   ctx.lineWidth = 1;
   ctx.strokeRect(hover.x * s + 0.5, hover.y * s + 0.5, s - 1, s - 1);
 }
@@ -110,6 +110,7 @@ function stopLoop() {
 function setRunning(on) {
   running = on;
   $('play').textContent = on ? '❚❚ Pause' : '▶ Play';
+  $('stateLabel').textContent = on ? 'Running' : 'Paused';
   if (on) startLoop(); else stopLoop();
 }
 
