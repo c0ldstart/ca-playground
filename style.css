@@ -15,7 +15,15 @@
   --rule: #dccdaa;
   --rule-strong: #b9a682;
   --focus: #8a3b1f;
-  --danger: #8a2d3b;
+
+  /* Playful button colors */
+  --pop-pink: #ff5c8a;
+  --pop-orange: #ff8a3d;
+  --pop-yellow: #ffc53d;
+  --pop-green: #36c281;
+  --pop-blue: #3b82f6;
+  --pop-violet: #8b5cf6;
+  --pop-red: #f0524f;
 
   /* Spacing: 4px base */
   --s1: 4px;
@@ -25,10 +33,11 @@
   --s5: 20px;
   --s6: 24px;
 
-  /* Type */
+  /* Type and shape */
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
   --control-h: 40px;
   --radius: 4px;
+  --radius-pill: 999px;
 }
 
 * { box-sizing: border-box; }
@@ -157,7 +166,7 @@ h1 {
 .btn-group {
   display: flex;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--s3);
   flex-wrap: wrap;
 }
 
@@ -196,59 +205,68 @@ h1 {
   color: var(--focus);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Playful buttons ---------- */
+/* Base: pill shape, bold ink text, a hard colored shadow underneath.
+   Each button sets --c to its own color. The shadow and border use --c,
+   so pressing it "sinks" into the page instead of sliding. */
 .btn {
+  --c: var(--pop-violet);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--s2);
   height: var(--control-h);
-  padding: 0 var(--s4);
+  padding: 0 var(--s5);
   font: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.btn:hover {
-  border-color: var(--ink);
   background: var(--field);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s, background 0.15s;
 }
+
+.btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
 .btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-.btn:active { background: var(--rule); }
-
-.btn-primary {
-  color: var(--surface);
-  background: var(--ink);
-  border-color: var(--ink);
-  min-width: 112px;
-}
-.btn-primary:hover {
-  background: #46352a;
-  border-color: #46352a;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-.btn-danger {
-  color: var(--danger);
-  background: transparent;
-  border-color: transparent;
+/* Colored variants: each action gets its own pop color as the fill */
+.btn-play   { --c: var(--pop-green);  background: var(--pop-green);  color: var(--ink); }
+.btn-step   { --c: var(--pop-blue);   background: var(--pop-blue);   color: #fff; }
+.btn-random { --c: var(--pop-yellow); background: var(--pop-yellow); color: var(--ink); }
+.btn-share  { --c: var(--pop-pink);   background: var(--pop-pink);   color: #fff; }
+.btn-danger { --c: var(--pop-red);    background: var(--pop-red);    color: #fff; }
+
+.btn-play:hover, .btn-step:hover, .btn-random:hover,
+.btn-share:hover, .btn-danger:hover {
+  filter: brightness(1.05) saturate(1.1);
 }
-.btn-danger:hover {
-  color: var(--danger);
-  background: rgba(138, 45, 59, 0.08);
-  border-color: rgba(138, 45, 59, 0.35);
+
+/* Primary play button gets a little extra weight */
+.btn-play {
+  min-width: 124px;
+  font-size: 15px;
 }
 
 .btn-block {
   width: 100%;
+  background: var(--pop-violet);
+  color: #fff;
 }
 
 /* ---------- Form fields ---------- */
@@ -297,7 +315,7 @@ input[type="range"] {
   width: 100%;
   height: var(--control-h);
   margin: 0;
-  accent-color: var(--ink);
+  accent-color: var(--pop-pink);
   cursor: pointer;
 }
 
@@ -307,15 +325,14 @@ input[type="range"] {
   gap: var(--s3);
 }
 
-/* Segmented control: one clear selected state */
+/* Segmented control */
 .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
   padding: 3px;
   background: var(--paper);
   border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
 }
 .segmented label {
   position: relative;
@@ -332,15 +349,15 @@ input[type="range"] {
   text-align: center;
   font-size: 13px;
   color: var(--ink-2);
-  border-radius: 2px;
+  border-radius: var(--radius-pill);
 }
 .segmented input:checked + span {
-  background: var(--ink);
-  color: var(--surface);
-  font-weight: 600;
+  background: var(--pop-orange);
+  color: #fff;
+  font-weight: 700;
 }
 .segmented label:focus-within span {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 
@@ -357,7 +374,7 @@ input[type="range"] {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--ink);
+  accent-color: var(--pop-green);
   cursor: pointer;
 }
 
