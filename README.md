@@ -1,9 +1,12 @@
-# CA Playground
+<p align="center">
+  <img src="assets/logo.png" width="140" alt="CA Playground logo" />
+</p>
+
+<h1 align="center">CA Playground</h1>
 
 CA Playground is a game you play in your web browser. You draw a few living cells on a grid, press Play, and watch them grow, shrink, bounce around, and form patterns. Change the rules and you get a completely different world.
 
 Nothing is sent to a server. Everything runs on your own computer, inside the browser.
-
 
 ---
 
@@ -44,10 +47,11 @@ This idea is called a "cellular automaton." The most famous version is called **
 - **Neighbors** chooses which squares count as neighbors. *Moore (8)* uses all eight squares around a cell. *von Neumann (4)* uses only the four squares up, down, left, and right.
 - **Wrap edges** connects the far sides of the grid, so patterns that leave one side come back on the other.
 
-### Share your creation
-Press **Copy link**. The link saves your rules and grid size, so anyone who opens it gets the same setup. Paste it into a message and your friends can start from your rules.
+### Share your setup
+Press **Copy link**. The link saves your rules and grid size, so anyone who opens it gets the same setup. You can paste it into a message, or open it yourself later to restore your settings.
 
 ### Keyboard shortcuts
+
 | Key | What it does |
 |---|---|
 | Space | Play or pause |
@@ -65,22 +69,29 @@ Press **Copy link**. The link saves your rules and grid size, so anyone who open
 
 ---
 
-## Put it online yourself
+## Run it on your computer
 
-You only need a GitHub account. No coding is required beyond uploading the files.
+You need Python 3 installed. It comes preinstalled on most Macs and Linux machines. On Windows, install it from python.org.
 
-1. Create a new repository on GitHub named `ca-playground`.
-2. Upload all the project files, keeping the `src` folder as it is.
-3. Go to **Settings → Pages**, choose **Deploy from a branch**, select `main`, then save.
-4. After a minute, your playground is live at `https://<your-username>.github.io/ca-playground/`.
+1. Download or clone the project into a folder on your computer.
+2. Open a terminal (Command Prompt, PowerShell, or Terminal on Mac) and move into the project folder.
+3. Start a small local server:
 
-To run it on your own computer, see the section below.
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+   On Windows, you may need to use `python` instead of `python3`.
+
+4. Open your browser and go to **http://localhost:8000**.
+
+To stop the server, go back to the terminal and press **Ctrl + C**.
+
+**Note:** Opening `index.html` directly by double-clicking it won't work, because the browser needs the local server to load the scripts.
 
 ---
 
-## For developers
-
-The project uses plain HTML, CSS, and JavaScript with no build step.
+## Project files
 
 - `index.html`: the page layout and controls
 - `style.css`: the look and feel
@@ -89,14 +100,6 @@ The project uses plain HTML, CSS, and JavaScript with no build step.
 - `src/rules.js`: reads rule text like `B3/S23`
 - `src/render.js`: draws the cells on screen
 - `src/hash.js`: saves and loads shared links
-
-To run locally, open a terminal in the project folder and run:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then visit http://localhost:8000 in your browser. Opening `index.html` directly won't work, because the browser needs a local server to load the scripts.
 
 ---
 
