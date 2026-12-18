@@ -8,46 +8,48 @@
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo">●</div>
-        <div>
-          <h1>Life</h1>
-          <p class="subtitle">Paint cells, tune the rules, share the setup</p>
-        </div>
+    <header class="site-header">
+      <div class="title-block">
+        <h1>Life</h1>
+        <p class="subtitle">Paint cells, tune the rules, share the setup.</p>
       </div>
-      <div class="chips">
-        <div class="chip c-pink"><span>Generation</span><strong id="gen">0</strong></div>
-        <div class="chip c-teal"><span>Population</span><strong id="pop">0</strong></div>
-        <div class="chip c-amber"><span>Rule</span><strong id="ruleLabel">B3/S23</strong></div>
-        <div class="chip c-violet"><span>State</span><strong id="stateLabel">Paused</strong></div>
-      </div>
+      <dl class="stats">
+        <div class="stat"><dt>Generation</dt><dd id="gen">0</dd></div>
+        <div class="stat"><dt>Population</dt><dd id="pop">0</dd></div>
+        <div class="stat"><dt>Rule</dt><dd id="ruleLabel">B3/S23</dd></div>
+        <div class="stat"><dt>State</dt><dd id="stateLabel">Paused</dd></div>
+      </dl>
     </header>
 
     <div class="layout">
-      <section class="card board-card">
+      <section class="card board-card" aria-label="Board">
         <div class="toolbar">
-          <button id="play" class="btn btn-green">▶ Play</button>
-          <button id="step" class="btn btn-blue">Step</button>
-          <button id="random" class="btn btn-orange">Random</button>
-          <button id="clear" class="btn btn-red">Clear</button>
-          <span class="spacer"></span>
-          <button id="share" class="btn btn-violet">Copy link</button>
+          <div class="btn-group">
+            <button id="play" class="btn btn-primary">▶ Play</button>
+            <button id="step" class="btn">Step</button>
+          </div>
+          <div class="btn-group">
+            <button id="random" class="btn">Random</button>
+            <button id="share" class="btn">Copy link</button>
+            <button id="clear" class="btn btn-danger">Clear</button>
+          </div>
         </div>
 
         <div class="canvas-frame">
           <canvas id="board"></canvas>
         </div>
 
-        <p class="hint">Click or drag to paint · Shift to erase · Space to play · S to step · C to clear</p>
-        <p id="status" class="status" aria-live="polite"></p>
+        <div class="footer">
+          <p class="hint">Click or drag to paint · Shift to erase · Space play · S step · C clear</p>
+          <p id="status" class="status" aria-live="polite"></p>
+        </div>
       </section>
 
       <aside class="panel">
-        <div class="card">
-          <h2><span class="dot d-pink"></span>Rules</h2>
+        <section class="card">
+          <h2>Rules</h2>
           <label class="field">
-            <span>Preset</span>
+            <span class="field-head">Preset</span>
             <select id="preset">
               <option value="">Custom</option>
               <option value="3|23">Conway's Life (B3/S23)</option>
@@ -58,44 +60,59 @@
             </select>
           </label>
           <div class="two-col">
-            <label class="field"><span>Birth</span><input id="birth" value="3" /></label>
-            <label class="field"><span>Survive</span><input id="survive" value="23" /></label>
+            <label class="field">
+              <span class="field-head">Birth</span>
+              <input id="birth" value="3" />
+            </label>
+            <label class="field">
+              <span class="field-head">Survive</span>
+              <input id="survive" value="23" />
+            </label>
           </div>
-        </div>
+        </section>
 
-        <div class="card">
-          <h2><span class="dot d-teal"></span>Neighbors</h2>
+        <section class="card">
+          <h2>Neighbors</h2>
           <div class="segmented">
             <label><input type="radio" name="nb" value="moore" checked /><span>Moore (8)</span></label>
             <label><input type="radio" name="nb" value="von" /><span>von Neumann (4)</span></label>
           </div>
-          <label class="check"><input id="wrap" type="checkbox" checked /><span>Wrap edges</span></label>
-        </div>
+          <label class="check">
+            <input id="wrap" type="checkbox" checked />
+            <span>Wrap edges</span>
+          </label>
+        </section>
 
-        <div class="card">
-          <h2><span class="dot d-amber"></span>Simulation</h2>
+        <section class="card">
+          <h2>Simulation</h2>
           <label class="field">
-            <span>Speed <strong id="speedLabel">10</strong> ticks/s</span>
+            <span class="field-head">Speed <strong><span id="speedLabel">10</span> ticks/s</strong></span>
             <input id="speed" type="range" min="1" max="30" value="10" />
           </label>
           <label class="field">
-            <span>Zoom <strong id="cellSizeLabel">10</strong>px</span>
+            <span class="field-head">Zoom <strong><span id="cellSizeLabel">10</span> px</strong></span>
             <input id="cellSize" type="range" min="4" max="20" value="10" />
           </label>
           <label class="field">
-            <span>Random density <strong id="densityLabel">25</strong>%</span>
+            <span class="field-head">Random density <strong><span id="densityLabel">25</span>%</strong></span>
             <input id="density" type="range" min="5" max="70" value="25" />
           </label>
-        </div>
+        </section>
 
-        <div class="card">
-          <h2><span class="dot d-blue"></span>Grid size</h2>
+        <section class="card">
+          <h2>Grid size</h2>
           <div class="two-col">
-            <label class="field"><span>Width</span><input id="gridW" type="number" min="10" max="300" value="80" /></label>
-            <label class="field"><span>Height</span><input id="gridH" type="number" min="10" max="300" value="60" /></label>
+            <label class="field">
+              <span class="field-head">Width</span>
+              <input id="gridW" type="number" min="10" max="300" value="80" />
+            </label>
+            <label class="field">
+              <span class="field-head">Height</span>
+              <input id="gridH" type="number" min="10" max="300" value="60" />
+            </label>
           </div>
-          <button id="resize" class="btn btn-blue full">Apply size</button>
-        </div>
+          <button id="resize" class="btn btn-block">Apply size</button>
+        </section>
       </aside>
     </div>
   </div>
