@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/logo.png" width="140" alt="CA Playground logo" />
-</p>
+
 
 <h1 align="center">CA Playground</h1>
 
