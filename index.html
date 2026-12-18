@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cellular Automata Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Cellular Automata Playground</h1>
+  </header>
+
+  <main>
+    <canvas id="board"></canvas>
+
+    <section class="controls">
+      <div class="row">
+        <button id="play">Play</button>
+        <button id="step">Step</button>
+        <button id="clear">Clear</button>
+        <button id="random">Random</button>
+        <button id="share">Copy link</button>
+      </div>
+
+      <div class="row">
+        <label>Birth <input id="birth" value="3" /></label>
+        <label>Survive <input id="survive" value="23" /></label>
+        <label>Neighborhood
+          <select id="neighborhood">
+            <option value="moore">Moore (8)</option>
+            <option value="von">von Neumann (4)</option>
+          </select>
+        </label>
+        <label><input id="wrap" type="checkbox" checked /> Wrap edges</label>
+      </div>
+
+      <div class="row">
+        <label>Speed
+          <input id="speed" type="range" min="1" max="30" value="10" />
+          <span id="speedLabel">10</span> ticks/s
+        </label>
+        <label>Cell size
+          <input id="cellSize" type="range" min="4" max="20" value="10" />
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Grid width <input id="gridW" type="number" min="10" max="300" value="80" /></label>
+        <label>Grid height <input id="gridH" type="number" min="10" max="300" value="60" /></label>
+        <button id="resize">Apply size</button>
+      </div>
+
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
