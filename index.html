@@ -3,101 +3,100 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LIFE.EXE — Cellular Automata</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <title>Life — Cellular Automata</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="cabinet">
-    <header class="marquee">
-      <h1 class="title">LIFE<span class="blink">.</span>EXE</h1>
-      <p class="tagline">★ CELLULAR AUTOMATA ★ INSERT RULES TO BEGIN ★</p>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">●</div>
+        <div>
+          <h1>Life</h1>
+          <p class="subtitle">Paint cells, tune the rules, share the setup</p>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip c-pink"><span>Generation</span><strong id="gen">0</strong></div>
+        <div class="chip c-teal"><span>Population</span><strong id="pop">0</strong></div>
+        <div class="chip c-amber"><span>Rule</span><strong id="ruleLabel">B3/S23</strong></div>
+        <div class="chip c-violet"><span>State</span><strong id="stateLabel">Paused</strong></div>
+      </div>
     </header>
 
-    <div class="screen-wrap">
-      <div class="crt">
-        <div class="hud">
-          <div class="hud-item"><span class="hud-label">GEN</span><span id="gen" class="hud-value">0000</span></div>
-          <div class="hud-item"><span class="hud-label">POP</span><span id="pop" class="hud-value">0000</span></div>
-          <div class="hud-item"><span class="hud-label">RULE</span><span id="ruleLabel" class="hud-value">B3/S23</span></div>
-          <div class="hud-item"><span class="hud-label">STATE</span><span id="stateLabel" class="hud-value">PAUSED</span></div>
+    <div class="layout">
+      <section class="card board-card">
+        <div class="toolbar">
+          <button id="play" class="btn btn-green">▶ Play</button>
+          <button id="step" class="btn btn-blue">Step</button>
+          <button id="random" class="btn btn-orange">Random</button>
+          <button id="clear" class="btn btn-red">Clear</button>
+          <span class="spacer"></span>
+          <button id="share" class="btn btn-violet">Copy link</button>
         </div>
 
-        <div class="playfield">
+        <div class="canvas-frame">
           <canvas id="board"></canvas>
         </div>
 
-        <div class="hint">CLICK/DRAG = DRAW · SHIFT = ERASE · SPACE = RUN · S = STEP · C = CLEAR</div>
+        <p class="hint">Click or drag to paint · Shift to erase · Space to play · S to step · C to clear</p>
         <p id="status" class="status" aria-live="polite"></p>
-        <div class="scanlines" aria-hidden="true"></div>
-      </div>
-    </div>
+      </section>
 
-    <div class="controls">
-      <div class="button-row">
-        <button id="play" class="pbtn primary">▶ PLAY</button>
-        <button id="step" class="pbtn">STEP</button>
-        <button id="random" class="pbtn">RANDOM</button>
-        <button id="clear" class="pbtn danger">CLEAR</button>
-        <button id="share" class="pbtn">SHARE</button>
-      </div>
-
-      <div class="panels">
-        <fieldset class="panel">
-          <legend>RULES</legend>
+      <aside class="panel">
+        <div class="card">
+          <h2><span class="dot d-pink"></span>Rules</h2>
           <label class="field">
-            <span>PRESET</span>
+            <span>Preset</span>
             <select id="preset">
-              <option value="">CUSTOM</option>
-              <option value="3|23">LIFE  (B3/S23)</option>
-              <option value="36|23">HIGHLIFE (B36/S23)</option>
-              <option value="2|">SEEDS (B2/S)</option>
-              <option value="3|012345">MAZE (B3/S12345)</option>
-              <option value="3478|34678">DAY&amp;NIGHT (B3478/S34678)</option>
+              <option value="">Custom</option>
+              <option value="3|23">Conway's Life (B3/S23)</option>
+              <option value="36|23">HighLife (B36/S23)</option>
+              <option value="2|">Seeds (B2/S)</option>
+              <option value="3|012345">Maze (B3/S12345)</option>
+              <option value="3478|34678">Day &amp; Night (B3478/S34678)</option>
             </select>
           </label>
           <div class="two-col">
-            <label class="field"><span>BIRTH</span><input id="birth" value="3" /></label>
-            <label class="field"><span>SURVIVE</span><input id="survive" value="23" /></label>
+            <label class="field"><span>Birth</span><input id="birth" value="3" /></label>
+            <label class="field"><span>Survive</span><input id="survive" value="23" /></label>
           </div>
-        </fieldset>
+        </div>
 
-        <fieldset class="panel">
-          <legend>NEIGHBORS</legend>
+        <div class="card">
+          <h2><span class="dot d-teal"></span>Neighbors</h2>
           <div class="segmented">
-            <label><input type="radio" name="nb" value="moore" checked /><span>MOORE 8</span></label>
-            <label><input type="radio" name="nb" value="von" /><span>VON NEUMANN 4</span></label>
+            <label><input type="radio" name="nb" value="moore" checked /><span>Moore (8)</span></label>
+            <label><input type="radio" name="nb" value="von" /><span>von Neumann (4)</span></label>
           </div>
-          <label class="check"><input id="wrap" type="checkbox" checked /><span>WRAP EDGES</span></label>
-        </fieldset>
+          <label class="check"><input id="wrap" type="checkbox" checked /><span>Wrap edges</span></label>
+        </div>
 
-        <fieldset class="panel">
-          <legend>SETTINGS</legend>
+        <div class="card">
+          <h2><span class="dot d-amber"></span>Simulation</h2>
           <label class="field">
-            <span>SPEED <strong id="speedLabel">10</strong></span>
+            <span>Speed <strong id="speedLabel">10</strong> ticks/s</span>
             <input id="speed" type="range" min="1" max="30" value="10" />
           </label>
           <label class="field">
-            <span>ZOOM <strong id="cellSizeLabel">10</strong></span>
+            <span>Zoom <strong id="cellSizeLabel">10</strong>px</span>
             <input id="cellSize" type="range" min="4" max="20" value="10" />
           </label>
           <label class="field">
-            <span>DENSITY <strong id="densityLabel">25</strong>%</span>
+            <span>Random density <strong id="densityLabel">25</strong>%</span>
             <input id="density" type="range" min="5" max="70" value="25" />
           </label>
-        </fieldset>
+        </div>
 
-        <fieldset class="panel">
-          <legend>GRID</legend>
+        <div class="card">
+          <h2><span class="dot d-blue"></span>Grid size</h2>
           <div class="two-col">
-            <label class="field"><span>WIDTH</span><input id="gridW" type="number" min="10" max="300" value="80" /></label>
-            <label class="field"><span>HEIGHT</span><input id="gridH" type="number" min="10" max="300" value="60" /></label>
+            <label class="field"><span>Width</span><input id="gridW" type="number" min="10" max="300" value="80" /></label>
+            <label class="field"><span>Height</span><input id="gridH" type="number" min="10" max="300" value="60" /></label>
           </div>
-          <button id="resize" class="pbtn full">APPLY SIZE</button>
-        </fieldset>
-      </div>
+          <button id="resize" class="btn btn-blue full">Apply size</button>
+        </div>
+      </aside>
     </div>
   </div>
 
